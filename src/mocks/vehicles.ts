@@ -1,0 +1,67 @@
+import type { Vehicle, FleetSummary } from "../types/vehicle"
+
+export const mockVehicles: Vehicle[] = [
+  {
+    id: "5",
+    plate: "EE-90-FF",
+    driver: "Rui Almeida",
+    status: "charging",
+    battery: 55,
+    temperature: -4,
+    location: "Coimbra",
+    co2_saved: 870,
+    fuel_avoided: 360,
+    electric_km: 5900,
+    last_updated: new Date().toISOString(),
+  },
+  {
+    id: "6",
+    plate: "FF-11-GG",
+    driver: "Sofia Martins",
+    status: "active",
+    battery: 84,
+    temperature: 2,
+    location: "Porto",
+    co2_saved: 1320,
+    fuel_avoided: 540,
+    electric_km: 8900,
+    last_updated: new Date().toISOString(),
+  },
+  {
+    id: "7",
+    plate: "GG-22-HH",
+    driver: "Tiago Rocha",
+    status: "charging",
+    battery: 28,
+    temperature: -10,
+    location: "Lisboa",
+    co2_saved: 760,
+    fuel_avoided: 300,
+    electric_km: 5100,
+    last_updated: new Date().toISOString(),
+  },
+  {
+    id: "8",
+    plate: "HH-33-II",
+    driver: "Inês Lopes",
+    status: "idle",
+    battery: 22,
+    temperature: -15,
+    location: "Braga",
+    co2_saved: 390,
+    fuel_avoided: 160,
+    electric_km: 2800,
+    last_updated: new Date().toISOString(),
+  },
+]
+export function computeSummary(vehicles: Vehicle[]): FleetSummary {
+  return {
+    total_vehicles: vehicles.length,
+    active: vehicles.filter(v => v.status === "active").length,
+    charging: vehicles.filter(v => v.status === "charging").length,
+    idle: vehicles.filter(v => v.status === "idle").length,
+    total_co2_saved: vehicles.reduce((a, v) => a + v.co2_saved, 0),
+    total_fuel_avoided: vehicles.reduce((a, v) => a + v.fuel_avoided, 0),
+    total_electric_km: vehicles.reduce((a, v) => a + v.electric_km, 0),
+  }
+}
